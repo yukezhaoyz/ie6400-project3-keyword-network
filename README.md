@@ -18,12 +18,12 @@ The file is 66 rows × 13 columns: a Title column and the columns Keyword 1 to
 Keyword 12. When I first printed the data, I noticed three things I had to
 handle before building anything:
 
-- **Not every row is an article.** 6 rows are issue dates (Feb/03 to Dec/03)
-  and 11 rows are blank separators. These 17 rows have no keywords, so I
+- **Not every row is an article.** 6 rows are issue dates (like Feb/03) and
+  11 rows are blank separators. These 17 rows have no keywords, so I
   skipped them, which leaves 49 articles.
-- **Many keyword cells are empty.** 282 of the 792 keyword cells are empty,
-  because articles have between 5 and 12 keywords. I kept only the cells that
-  hold a keyword.
+- **Many keyword cells are empty.** 282 keyword cells are empty, because not
+  every article uses all 12 keyword columns. I kept only the cells that hold
+  a keyword.
 - **Keywords are in mixed case**, for example `ORGANIZATIONAL behavior`. I
   changed every keyword to lowercase so the same keyword is always counted as
   one node. After cleaning, there are 248 unique keywords.
@@ -44,6 +44,7 @@ Project 3/
 │   └── keywords_data.csv        # the dataset
 ├── YukeZhao_Project 3.ipynb     # all 7 tasks, with explanations
 ├── requirements.txt             # libraries to install
+├── report.md                    # one-page summary of findings
 ├── README.md
 └── .gitignore
 ```
@@ -81,9 +82,9 @@ date rows, blank rows and mixed case described above.
 added the 248 keywords as nodes, and then added an edge for every non-zero
 cell, with the cell's value as the weight. I read only the upper triangle of
 the matrix, because the lower half repeats it and each pair should be added
-once. The graph has 248 nodes and 2,141 edges: the 2,439 times a pair appears
-in an article merge into 2,141 distinct pairs, because a repeated pair raises
-the weight of its edge instead of adding a new one.
+once. The graph has 248 nodes and 2,141 edges. A pair that appears in several
+articles is still one edge: the repeats raise the weight of that edge instead
+of adding a new one.
 
 **Task 4: Compute degree and strength.**
 - **Degree** is the number of different keywords a keyword is linked to. A new
@@ -119,9 +120,8 @@ articles, and strategic planning drops from 8th to 10th.
 
 **Strongest pairs.** The heaviest pair is organizational behavior and
 organizational effectiveness, which appear together in 11 articles, and
-organizational behavior is in 9 of the top 10 pairs. 5 pairs tie at weight 5,
-but only 2 of them fit in the top 10, so which 2 are shown depends on the sort
-order.
+organizational behavior is in 9 of the top 10 pairs. The last two spots in the
+top 10 have weight 5, the lowest weight in the list.
 
 **Strength vs degree.**
 - 170 of the 248 keywords sit exactly on the reference line, so most keywords
@@ -136,8 +136,8 @@ order.
   such as "management" and "management science" stay separate nodes.
 - The data covers 49 articles from six issues, so the results describe this
   sample, not the whole field.
-- Ties in weight (as at weight 5) make the last spots of a top 10 list depend
-  on the sort order.
+- When pairs have the same weight, their order comes from the sort, so the
+  last spots of a top 10 list can change if other pairs share that weight.
 
 ## Libraries
 pandas, networkx and matplotlib, run in Jupyter (tested with Python 3.13,
