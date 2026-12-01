@@ -75,7 +75,7 @@ keywords only show up with each partner once.
 ## Limitations
 - Similar terms like "management" and "management science" are counted as two
   different keywords, so one topic can be split into two.
-- 49 articles from six issues is a small sample, so the results only describe
-  this dataset, not the whole field.
+- 49 articles is a small sample, so the results only describe this dataset,
+  not the whole field.
 - Some pairs have the same weight, so the last spots in the top 10 lists could
   change with a different sort order.
