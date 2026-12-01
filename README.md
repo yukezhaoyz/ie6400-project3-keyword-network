@@ -26,7 +26,7 @@ After cleaning, there are 248 unique keywords.
 ## How do I run it?
 ```
 pip install -r requirements.txt
-jupyter notebook "YukeZhao_Project 3.ipynb"
+jupyter notebook notebook.ipynb
 ```
 Then Kernel → Restart & Run All. The data is read with the relative path
 `data/keywords_data.csv`, so it works the same from a fresh clone.
@@ -35,7 +35,7 @@ Then Kernel → Restart & Run All. The data is read with the relative path
 Project 3/
 ├── data/
 │   └── keywords_data.csv        # the dataset
-├── YukeZhao_Project 3.ipynb     # all 7 tasks, with explanations
+├── notebook.ipynb               # all 7 tasks, with explanations
 ├── Task 2 - Figure 1.png        # figure from the course brief, shown in Task 2
 ├── report.md                    # one-page summary of findings
 ├── requirements.txt             # libraries to install
